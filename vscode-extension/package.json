@@ -1,0 +1,124 @@
+{
+  "name": "vscode-index-mcp",
+  "displayName": "Index MCP Server",
+  "description": "Exposes an MCP server enabling coding agents to leverage VS Code's language intelligence, navigation, and refactoring capabilities.",
+  "version": "1.0.0",
+  "publisher": "index-mcp",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Index MCP Server",
+      "properties": {
+        "indexMcp.serverPort": {
+          "type": "number",
+          "default": 29170,
+          "minimum": 1024,
+          "maximum": 65535,
+          "description": "Port for the MCP server."
+        },
+        "indexMcp.serverHost": {
+          "type": "string",
+          "default": "127.0.0.1",
+          "description": "Host to bind the MCP server to."
+        },
+        "indexMcp.disabledTools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "ide_build_project",
+            "ide_file_structure",
+            "ide_find_symbol",
+            "ide_get_active_file",
+            "ide_open_file",
+            "ide_reformat_code",
+            "ide_optimize_imports"
+          ],
+          "description": "List of tool names to disable."
+        },
+        "indexMcp.maxHistorySize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 0,
+          "maximum": 10000,
+          "description": "Maximum number of commands to keep in history."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "index-mcp",
+          "title": "Index MCP Server",
+          "icon": "$(server)"
+        }
+      ]
+    },
+    "views": {
+      "index-mcp": [
+        {
+          "id": "indexMcp.status",
+          "name": "Server Status"
+        },
+        {
+          "id": "indexMcp.history",
+          "name": "Command History"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "indexMcp.startServer",
+        "title": "Index MCP: Start Server"
+      },
+      {
+        "command": "indexMcp.stopServer",
+        "title": "Index MCP: Stop Server"
+      },
+      {
+        "command": "indexMcp.restartServer",
+        "title": "Index MCP: Restart Server"
+      },
+      {
+        "command": "indexMcp.copyServerUrl",
+        "title": "Index MCP: Copy Server URL"
+      },
+      {
+        "command": "indexMcp.clearHistory",
+        "title": "Index MCP: Clear Command History"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node18 --sourcemap",
+    "watch": "npm run compile -- --watch",
+    "lint": "eslint src --ext ts",
+    "test": "node ./dist/test/runTest.js",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.0",
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.90.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "@vscode/test-electron": "^2.4.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.24.0",
+    "eslint": "^9.0.0",
+    "mocha": "^10.0.0",
+    "typescript": "^5.5.0"
+  }
+}

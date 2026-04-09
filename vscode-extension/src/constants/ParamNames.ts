@@ -1,0 +1,12 @@
+export const NAME = 'name';
+export const ARGUMENTS = 'arguments';
+export const PROJECT_PATH = 'project_path';
+export const FILE = 'file';
+export const LINE = 'line';
+export const COLUMN = 'column';
+export const LANGUAGE = 'language';
+export const SYMBOL = 'symbol';
+export const QUERY = 'query';
+export const NEW_NAME = 'newName';
+export const CURSOR = 'cursor';
+export const PAGE_SIZE = 'pageSize';
